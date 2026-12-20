@@ -61,7 +61,7 @@ final class AppModel {
         candidates.append(projectRoot.appending(path: "target/release/wuwa"))
         candidates.append(URL(filePath: "/usr/local/bin/wuwa"))
         candidates.append(URL(filePath: "/opt/homebrew/bin/wuwa"))
-        return candidates.first { FileManager.default.isExecutableFile(atPath: $0.path()) }
+        return candidates.first { FileManager.default.isExecutableFile(atPath: $0.path(percentEncoded: false)) }
     }
 
     func loadLocal() {
