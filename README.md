@@ -10,3 +10,6 @@
 
 
 
+## License
+
+[MIT](LICENSE)
