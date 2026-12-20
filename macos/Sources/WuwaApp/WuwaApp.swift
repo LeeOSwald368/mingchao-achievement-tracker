@@ -1,0 +1,23 @@
+import SwiftUI
+
+@main
+struct WuwaApp: App {
+    @State private var model = AppModel()
+
+    var body: some Scene {
+        WindowGroup("鸣潮成就合集") {
+            ContentView()
+                .environment(model)
+        }
+        .defaultSize(width: 1100, height: 720)
+        .commands {
+            CommandGroup(after: .newItem) {
+                Divider()
+                Button("拉取最新成就合集") { model.update() }
+                    .keyboardShortcut("u", modifiers: .command)
+                Button("重新读取本地数据") { model.reloadFromDisk() }
+                    .keyboardShortcut("r", modifiers: .command)
+            }
+        }
+    }
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:transparent;width:1024px;height:1024px;overflow:hidden}
+svg{display:block}
+</style></head>
+<body>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0.1" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#3D3985"/>
+      <stop offset="0.5" stop-color="#221F4E"/>
+      <stop offset="1" stop-color="#0D0D20"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.44" r="0.48">
+      <stop offset="0" stop-color="#FFC463" stop-opacity="0.45"/>
+      <stop offset="0.5" stop-color="#FF9B3B" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#FF9B3B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topLight" cx="0.3" cy="0.06" r="0.6">
+      <stop offset="0" stop-color="#8E8BFF" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8E8BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#FFF3BC"/>
+      <stop offset="0.3" stop-color="#FFD866"/>
+      <stop offset="0.62" stop-color="#F2AC22"/>
+      <stop offset="1" stop-color="#C4760F"/>
+    </linearGradient>
+    <linearGradient id="goldSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFDF85"/>
+      <stop offset="1" stop-color="#D68B16"/>
+    </linearGradient>
+    <linearGradient id="starGold" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.55" stop-color="#FFF6D2"/>
+      <stop offset="1" stop-color="#FFDD86"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF8D8"/>
+      <stop offset="1" stop-color="#F5B62F"/>
+    </linearGradient>
+    <clipPath id="squircle"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+    <filter id="blur18" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="blur10" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="trophyShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#05040F" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#topLight)"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+
+    <!-- 装饰光环 -->
+    <circle cx="512" cy="440" r="312" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="3"/>
+    <circle cx="512" cy="440" r="258" fill="none" stroke="#FFD98A" stroke-opacity="0.10" stroke-width="3"/>
+    <g stroke="#FFE3A6" stroke-opacity="0.14" stroke-width="3" stroke-linecap="round">
+      <path d="M512 118 L512 178"/>
+      <path d="M186 440 L246 440"/>
+      <path d="M778 440 L838 440"/>
+    </g>
+
+    <!-- 星芒 -->
+    <g fill="#FFE9AE">
+      <path opacity="0.92" d="M300 214 Q305.5 236.5 328 242 Q305.5 247.5 300 270 Q294.5 247.5 272 242 Q294.5 236.5 300 214 Z"/>
+      <path opacity="0.8" d="M742 300 Q746.5 317.5 764 322 Q746.5 326.5 742 344 Q737.5 326.5 720 322 Q737.5 317.5 742 300 Z"/>
+      <path opacity="0.6" d="M772 640 Q775.5 654 789 657.5 Q775.5 661 772 675 Q768.5 661 755 657.5 Q768.5 654 772 640 Z"/>
+      <path opacity="0.55" d="M254 654 Q257.5 668 271 671.5 Q257.5 675 254 689 Q250.5 675 237 671.5 Q250.5 668 254 654 Z"/>
+    </g>
+
+    <!-- 奖杯 -->
+    <g filter="url(#trophyShadow)">
+      <!-- 地面投影 -->
+      <ellipse cx="512" cy="792" rx="196" ry="24" fill="#04030C" opacity="0.4" filter="url(#blur10)"/>
+
+      <!-- 把手 -->
+      <g fill="none" stroke="url(#goldSide)" stroke-width="32" stroke-linecap="round">
+        <path d="M356 356 C 252 350 236 476 358 516"/>
+        <path d="M668 356 C 772 350 788 476 666 516"/>
+      </g>
+
+      <!-- 杯身 -->
+      <path d="M340 308 C 340 456 400 544 512 570 C 624 544 684 456 684 308 Z" fill="url(#gold)"/>
+      <!-- 杯身高光 -->
+      <path d="M372 330 C 374 440 412 512 470 548 C 430 500 404 430 402 330 Z" fill="#FFFFFF" opacity="0.22" filter="url(#blur10)"/>
+
+      <!-- 杯口 -->
+      <ellipse cx="512" cy="308" rx="172" ry="32" fill="url(#rim)"/>
+      <ellipse cx="512" cy="311" rx="144" ry="21" fill="#8A4C06" opacity="0.55"/>
+      <ellipse cx="512" cy="306" rx="172" ry="32" fill="none" stroke="#FFFCEC" stroke-opacity="0.6" stroke-width="3"/>
+
+      <!-- 杯上星徽 -->
+      <path d="M512 356 L539.5 415.5 L605 424 L556.5 470 L568.5 535 L512 502 L455.5 535 L467.5 470 L419 424 L484.5 415.5 Z" fill="url(#starGold)"/>
+      <path d="M512 356 L539.5 415.5 L605 424 L556.5 470 L568.5 535 L512 502 L455.5 535 L467.5 470 L419 424 L484.5 415.5 Z" fill="none" stroke="#FFFDF2" stroke-opacity="0.75" stroke-width="3"/>
+
+      <!-- 杯柄连接件与柱 -->
+      <ellipse cx="512" cy="566" rx="64" ry="17" fill="url(#rim)"/>
+      <path d="M478 566 L546 566 L554 654 L470 654 Z" fill="url(#goldSide)"/>
+      <!-- 柱身高光 -->
+      <rect x="490" y="572" width="16" height="76" rx="8" fill="#FFFFFF" opacity="0.25"/>
+
+      <!-- 底座 -->
+      <path d="M410 652 L614 652 L668 762 L356 762 Z" fill="url(#gold)"/>
+      <path d="M424 668 L600 668 L610 690 L414 690 Z" fill="#FFFFFF" opacity="0.18"/>
+      <rect x="336" y="748" width="352" height="54" rx="27" fill="url(#gold)"/>
+      <rect x="352" y="756" width="320" height="16" rx="8" fill="#FFFFFF" opacity="0.28"/>
+    </g>
+  </g>
+
+  <!-- 边缘内描边 -->
+  <rect x="103" y="103" width="818" height="818" rx="182" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="6"/>
+</svg>
+</body></html>

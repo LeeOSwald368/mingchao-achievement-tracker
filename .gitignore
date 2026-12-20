@@ -1,0 +1,10 @@
+.DS_Store
+
+# Build outputs
+/target/
+/dist/
+/macos/.build/
+
+# Xcode / SwiftPM local state
+*.xcuserstate
+.swiftpm/

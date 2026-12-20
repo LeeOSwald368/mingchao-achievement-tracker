@@ -1,0 +1,14 @@
+[package]
+name = "wuwa-achievements"
+version = "0.1.0"
+edition = "2021"
+description = "鸣潮成就合集自动拉取 + 进度标注命令行工具（std-only，无第三方依赖）"
+
+[[bin]]
+name = "wuwa"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
