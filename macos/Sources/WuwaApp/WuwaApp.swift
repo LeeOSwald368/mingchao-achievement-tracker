@@ -15,6 +15,8 @@ struct WuwaApp: App {
                 Divider()
                 Button("拉取最新成就合集") { model.update() }
                     .keyboardShortcut("u", modifiers: .command)
+                Button("拉取敌人图鉴") { model.updateEnemies() }
+                    .keyboardShortcut("u", modifiers: [.command, .shift])
                 Button("重新读取本地数据") { model.reloadFromDisk() }
                     .keyboardShortcut("r", modifiers: .command)
             }

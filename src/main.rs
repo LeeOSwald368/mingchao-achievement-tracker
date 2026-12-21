@@ -2,6 +2,7 @@
 
 mod commands;
 mod dashboard;
+mod enemy;
 mod fetch;
 mod json;
 mod model;
@@ -45,6 +46,7 @@ fn dispatch(args: &[String]) -> Result<i32, String> {
         "stats" => commands::cmd_stats(rest),
         "export" => commands::cmd_export(rest),
         "dashboard" | "web" => commands::cmd_dashboard(rest),
+        "enemies" | "enemy" => commands::cmd_enemies(rest),
         other => Err(format!("未知命令「{other}」，运行 `wuwa help` 查看用法")),
     }
 }

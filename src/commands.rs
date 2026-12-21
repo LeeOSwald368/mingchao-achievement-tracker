@@ -6,6 +6,10 @@ use std::path::{Path, PathBuf};
 use crate::dashboard;
 use crate::fetch;
 use crate::json::Json;
+use crate::enemy::{
+    Enemy, EnemyDataset, EnemySource, DEFAULT_ENEMY_PATH, ENEMY_CATALOGUE_ID, ENEMY_CATALOGUE_URL,
+    SCHEMA_VERSION as ENEMY_SCHEMA_VERSION,
+};
 use crate::model::*;
 use crate::util::{now_iso, version_key};
 
@@ -694,6 +698,126 @@ pub fn cmd_export(args: &[String]) -> Result<i32, String> {
     Ok(0)
 }
 
+// ---------------------------------------------------------------- enemies
+
+pub fn cmd_enemies(args: &[String]) -> Result<i32, String> {
+    let p = parse_args(args, &["data", "catalogue", "search", "kind", "level"]);
+    let catalogue = p.get_or("catalogue", ENEMY_CATALOGUE_ID);
+    let data_path = PathBuf::from(p.get_or("data", DEFAULT_ENEMY_PATH));
+    println!("→ 正在拉取库街区 wiki 敌人图鉴 (catalogue {catalogue}) ...");
+    let pulled = fetch::pull_enemies(&catalogue)?;
+    let mut ds = EnemyDataset {
+        schema: ENEMY_SCHEMA_VERSION,
+        source: EnemySource {
+            catalogue_id: pulled.catalogue_id.clone(),
+            title: pulled.title.clone(),
+            url: ENEMY_CATALOGUE_URL.to_string(),
+            fetched_at: now_iso(),
+            fingerprint: String::new(),
+        },
+        kinds: pulled.kinds,
+        enemies: pulled.enemies,
+    };
+    ds.source.fingerprint = ds.compute_fingerprint();
+
+    if let Ok(old) = EnemyDataset::load(&data_path) {
+        if old.source.fingerprint == ds.source.fingerprint {
+            println!("· 与本地图鉴一致，没有更新");
+        } else {
+            let added: Vec<&Enemy> = ds
+                .enemies
+                .iter()
+                .filter(|e| !old.enemies.iter().any(|o| o.id == e.id))
+                .collect();
+            let removed: Vec<&Enemy> = old
+                .enemies
+                .iter()
+                .filter(|o| !ds.enemies.iter().any(|e| e.id == o.id))
+                .collect();
+            println!(
+                "· 发现更新：新增 {} 个敌人，移除 {} 个",
+                added.len(),
+                removed.len()
+            );
+            for e in added.iter().take(20) {
+                println!("  + {}", e.name);
+            }
+            for e in removed.iter().take(20) {
+                println!("  - {}", e.name);
+            }
+        }
+    }
+    ds.save(&data_path)?;
+
+    let want_list =
+        p.has("list") || p.has("json") || p.has("search") || p.has("kind") || p.has("level");
+    if want_list {
+        let search = p.get("search").map(|s| s.to_lowercase());
+        let kind = p.get("kind");
+        let level = p.get("level");
+        let matched: Vec<&Enemy> = ds
+            .enemies
+            .iter()
+            .filter(|e| {
+                if let Some(k) = &kind {
+                    if &e.kind != k && &e.special != k {
+                        return false;
+                    }
+                }
+                if let Some(l) = &level {
+                    if &e.level != l {
+                        return false;
+                    }
+                }
+                if let Some(q) = &search {
+                    let hay = format!(
+                        "{} {} {} {} {}",
+                        e.name,
+                        e.level,
+                        e.kind,
+                        e.special,
+                        e.materials.join(" ")
+                    )
+                    .to_lowercase();
+                    if !hay.contains(q) {
+                        return false;
+                    }
+                }
+                true
+            })
+            .collect();
+        if p.has("json") {
+            let out = Json::Arr(matched.iter().map(|e| e.to_json()).collect());
+            println!("{}", out.to_compact());
+            return Ok(0);
+        }
+        for e in &matched {
+            let level_text = if e.level.is_empty() { "—" } else { &e.level };
+            let group_text = if !e.kind.is_empty() {
+                e.kind.as_str()
+            } else if !e.special.is_empty() {
+                e.special.as_str()
+            } else {
+                "其他"
+            };
+            println!("{}  {}  [{}｜{}]  {}", e.id, e.name, level_text, group_text, e.image);
+        }
+        if matched.is_empty() {
+            println!("（没有匹配的敌人）");
+        } else {
+            println!("共 {} 个敌人", matched.len());
+        }
+    }
+
+    println!(
+        "✓ 敌人图鉴：「{}」共 {} 个，已写入 {}",
+        ds.source.title,
+        ds.enemies.len(),
+        data_path.display()
+    );
+    Ok(0)
+}
+
 // ---------------------------------------------------------------- dashboard
 
 pub fn cmd_dashboard(args: &[String]) -> Result<i32, String> {
@@ -723,6 +847,8 @@ pub fn help_text() -> String {
     s.push_str("  stats [--json]     进度与星声统计（按分组、按版本）\n");
     s.push_str("  export [--out <file.md>] [--all]   导出 Markdown 进度报告\n");
     s.push_str("  dashboard [--out <file.html>]      生成离线 HTML 仪表盘（默认 web/index.html）\n");
+    s.push_str("  enemies [--data <path>] [--catalogue id]   拉取库街区 wiki 敌人图鉴（含样貌图）并更新本地数据\n");
+    s.push_str("       [--search q] [--kind 种类] [--level 级别] [--json]   列出敌人（默认只拉取并写入）\n");
     s.push_str("  help               显示本帮助\n\n");
     s.push_str("通用参数:\n");
     s.push_str("  --data <path>       成就数据集路径（默认 data/achievements.json）\n");

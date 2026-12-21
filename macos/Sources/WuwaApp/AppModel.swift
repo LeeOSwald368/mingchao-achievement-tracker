@@ -10,6 +10,18 @@ final class AppModel {
     var statusMessage = ""
     var errorMessage = ""
 
+    // MARK: - 敌人图鉴（独立模块）
+
+    var enemyDataset: EnemyDataset?
+    var enemies: [Enemy] = []
+    var enemySearchText = ""
+    var enemyKindFilter = ""
+    var enemyLevelFilter = ""
+    var selectedEnemyID: String?
+    var enemyBusy = false
+    var enemyStatusMessage = ""
+    var enemyErrorMessage = ""
+
     var selectedScope: Scope? = .all
     var statusFilter: StatusFilter = .all
     var searchText = ""
@@ -23,25 +35,42 @@ final class AppModel {
     /// id → 成就；二选一 id → 搭档 id（loadLocal 时构建，避免热路径反复扫描全表）。
     private var achievementsByID: [String: Achievement] = [:]
     private var exclusivePartners: [String: String] = [:]
+    /// id → 敌人；成就 id → 提到的敌人 / 敌人 id → 提到它的成就。
+    private var enemiesByID: [String: Enemy] = [:]
+    private var enemyMatcher: EnemyMatcher?
+    private var achievementEnemies: [String: [Enemy]] = [:]
+    private var enemyAchievements: [String: [Achievement]] = [:]
+    private var loadedEnemyFingerprint = ""
+    /// 敌人样貌图缓存（内存 + 磁盘）。
+    let imageStore: EnemyImageStore
 
     init() {
         dataDir = URL.applicationSupportDirectory.appending(path: "WuwaAchievements", directoryHint: .isDirectory)
         try? FileManager.default.createDirectory(at: dataDir, withIntermediateDirectories: true)
         cliURL = Self.locateCLI()
         runner = cliURL.map { CLIRunner(executable: $0) }
+        imageStore = EnemyImageStore(directory: dataDir.appending(path: "enemy-images", directoryHint: .isDirectory))
         loadLocal()
         // 调试：WUWA_SEARCH=关键词 启动时预填搜索
         if let search = ProcessInfo.processInfo.environment["WUWA_SEARCH"], !search.isEmpty {
             searchText = search
         }
-        // 启动时自动拉取库街区 wiki 的最新成就合集
+        // 调试：WUWA_SCOPE=enemies 启动时直接进「敌人图鉴」模块
+        if ProcessInfo.processInfo.environment["WUWA_SCOPE"] == "enemies" {
+            selectedScope = .enemies
+        }
+        // 启动时自动拉取库街区 wiki 的最新成就合集与敌人图鉴
         if runner != nil {
-            Task { self.update() }
+            Task {
+                self.updateEnemies()
+                self.update()
+            }
         }
     }
 
     var dataPath: String { dataDir.appending(path: "achievements.json").path(percentEncoded: false) }
     var progressPath: String { dataDir.appending(path: "progress.json").path(percentEncoded: false) }
+    var enemyPath: String { dataDir.appending(path: "enemies.json").path(percentEncoded: false) }
 
     static func locateCLI() -> URL? {
         var candidates: [URL] = []
@@ -71,6 +100,18 @@ final class AppModel {
             self.dataset = dataset
             rebuildIndexes(for: dataset)
         }
+        if let data = fileManager.contents(atPath: enemyPath),
+           let enemyDataset = try? JSONDecoder().decode(EnemyDataset.self, from: data) {
+            self.enemyDataset = enemyDataset
+            enemies = enemyDataset.enemies
+            if loadedEnemyFingerprint != enemyDataset.source.fingerprint {
+                // 图鉴内容变了（样貌图可能也换了），清掉旧图重新下载
+                if !loadedEnemyFingerprint.isEmpty { imageStore.resetCache() }
+                loadedEnemyFingerprint = enemyDataset.source.fingerprint
+            }
+        }
+        rebuildEnemyIndexes()
+        rebuildEnemyMatches()
         if let data = fileManager.contents(atPath: progressPath),
            let file = try? JSONDecoder().decode(ProgressFile.self, from: data) {
             entries = file.entries
@@ -97,6 +138,29 @@ final class AppModel {
         exclusivePartners = partners
     }
 
+    private func rebuildEnemyIndexes() {
+        enemiesByID = Dictionary(enemies.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        enemyMatcher = EnemyMatcher(enemies: enemies)
+    }
+
+    /// 成就文案里出现敌人名 → 记录「成就↔敌人」双向关系（标题 + 描述一起匹配）。
+    private func rebuildEnemyMatches() {
+        var byAchievement: [String: [Enemy]] = [:]
+        var byEnemy: [String: [Achievement]] = [:]
+        if let matcher = enemyMatcher, let dataset {
+            for achievement in dataset.achievements {
+                let hits = matcher.matches(in: "\(achievement.title)\n\(achievement.description)")
+                guard !hits.isEmpty else { continue }
+                byAchievement[achievement.id] = hits
+                for enemy in hits {
+                    byEnemy[enemy.id, default: []].append(achievement)
+                }
+            }
+        }
+        achievementEnemies = byAchievement
+        enemyAchievements = byEnemy
+    }
+
     // MARK: - 后端调用
 
     private func run(_ arguments: [String]) async -> CLIRunner.Result {
@@ -121,6 +185,26 @@ final class AppModel {
             } else {
                 errorMessage = text.isEmpty ? "更新失败（退出码 \(result.status)）" : text
                 statusMessage = ""
+            }
+        }
+    }
+
+    /// 拉取敌人图鉴（独立数据文件 enemies.json + 本地样貌图缓存）。
+    func updateEnemies() {
+        guard !enemyBusy else { return }
+        enemyBusy = true
+        enemyStatusMessage = "正在从库街区 wiki 拉取敌人图鉴…"
+        enemyErrorMessage = ""
+        Task {
+            let result = await run(["enemies", "--data", enemyPath])
+            enemyBusy = false
+            loadLocal()
+            let text = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
+            if result.status == 0 {
+                enemyStatusMessage = text.split(separator: "\n").last.map(String.init) ?? "已更新图鉴"
+            } else {
+                enemyErrorMessage = text.isEmpty ? "拉取图鉴失败（退出码 \(result.status)）" : text
+                enemyStatusMessage = ""
             }
         }
     }
@@ -332,6 +416,100 @@ final class AppModel {
         return achievementsByID[selectedAchievementID]
     }
 
+    // MARK: - 敌人图鉴（独立模块）
+
+    var selectedEnemy: Enemy? {
+        guard let selectedEnemyID else { return nil }
+        return enemiesByID[selectedEnemyID]
+    }
+
+    /// 级别筛选顺序：海啸 → 怒涛 → 巨浪 → 轻波 → 人类敌对生物。
+    var enemyLevels: [String] {
+        let order = ["海啸", "怒涛", "巨浪", "轻波", "人类敌对生物"]
+        var seen: [String] = []
+        for enemy in enemies where !enemy.level.isEmpty && !seen.contains(enemy.level) {
+            seen.append(enemy.level)
+        }
+        return seen.sorted {
+            (order.firstIndex(of: $0) ?? order.count) < (order.firstIndex(of: $1) ?? order.count)
+        }
+    }
+
+    var enemyKinds: [String] {
+        enemyDataset?.kinds ?? []
+    }
+
+    var filteredEnemies: [Enemy] {
+        let query = enemySearchText.trimmingCharacters(in: .whitespaces)
+        return enemies.filter { enemy in
+            // 种类筛选同时匹配「种类」和「异相残象 / 梦魇残像」这类特殊分类
+            if !enemyKindFilter.isEmpty,
+               enemy.kind != enemyKindFilter,
+               enemy.special != enemyKindFilter {
+                return false
+            }
+            if !enemyLevelFilter.isEmpty, enemy.level != enemyLevelFilter { return false }
+            if !query.isEmpty {
+                let haystack = "\(enemy.name) \(enemy.level) \(enemy.kind) \(enemy.special) \(enemy.materials.joined(separator: " "))"
+                if !haystack.localizedStandardContains(query) { return false }
+            }
+            return true
+        }
+    }
+
+    /// 图鉴分组：按 wiki「种类」标签顺序排列（异相残象 / 梦魇残像排在种类之后）。
+    var groupedEnemies: [EnemyGroup] {
+        var buckets: [String: [Enemy]] = [:]
+        var order: [String] = []
+        for enemy in filteredEnemies {
+            let key = enemy.group
+            if buckets[key] == nil {
+                buckets[key] = []
+                order.append(key)
+            }
+            buckets[key, default: []].append(enemy)
+        }
+        let rank = enemyKinds
+        return order.sorted { lhs, rhs in
+            let left = rank.firstIndex(of: lhs) ?? rank.count
+            let right = rank.firstIndex(of: rhs) ?? rank.count
+            if left != right { return left < right }
+            return lhs < rhs
+        }.compactMap { key in
+            buckets[key].map { EnemyGroup(id: key, items: $0) }
+        }
+    }
+
+    /// 成就标题 / 描述里提到的敌人（用于成就列表与详情里显示样貌）。
+    func enemies(in achievement: Achievement) -> [Enemy] {
+        achievementEnemies[achievement.id] ?? []
+    }
+
+    /// 提到这个敌人的成就（图鉴详情里反向列出）。
+    func achievements(for enemy: Enemy) -> [Achievement] {
+        enemyAchievements[enemy.id] ?? []
+    }
+
+    /// 从成就跳进敌人图鉴并选中这个敌人。
+    func openEnemy(_ enemy: Enemy) {
+        enemySearchText = ""
+        enemyKindFilter = ""
+        enemyLevelFilter = ""
+        selectedEnemyID = enemy.id
+        selectedScope = .enemies
+    }
+
+    /// 从图鉴跳回成就列表并选中这条成就。
+    func openAchievement(_ achievement: Achievement) {
+        selectedEnemyID = nil
+        statusFilter = .all
+        versionFilter = ""
+        searchText = ""
+        selectedAchievementID = achievement.id
+        selectionChanged(to: achievement.id)
+        selectedScope = .all
+    }
+
     var versions: [String] {
         guard let dataset else { return [] }
         return Set(dataset.achievements.map(\.version)).sorted { lhs, rhs in
@@ -354,6 +532,7 @@ final class AppModel {
     func count(for scope: Scope) -> Int {
         guard let dataset else { return 0 }
         if scope == .blocked { return blockedCount }
+        if scope == .enemies { return enemies.count }
         return dataset.achievements.count(where: { matches($0, scope: scope) && !isBlocked($0.id) })
     }
 
@@ -366,6 +545,8 @@ final class AppModel {
         case .section(let name): achievement.section == name
         case .collection(let section, let name):
             achievement.section == section && achievement.collection == name
+        case .enemies:
+            false
         }
     }
 
@@ -378,6 +559,7 @@ final class AppModel {
     /// 侧边栏树：状态范围（叶子）+ 4 个分组（可展开出合集）。
     var sidebarNodes: [SidebarNode] {
         var nodes: [SidebarNode] = [
+            SidebarNode(id: "enemies", title: Scope.enemies.title, symbol: Scope.enemies.symbol, scope: .enemies, badge: enemies.count),
             SidebarNode(id: "all", title: Scope.all.title, symbol: Scope.all.symbol, scope: .all, badge: total),
             SidebarNode(id: "noted", title: Scope.noted.title, symbol: Scope.noted.symbol, scope: .noted, badge: count(for: .noted)),
             SidebarNode(id: "hidden", title: Scope.hidden.title, symbol: Scope.hidden.symbol, scope: .hidden, badge: count(for: .hidden)),

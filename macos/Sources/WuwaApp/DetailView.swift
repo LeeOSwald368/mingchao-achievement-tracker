@@ -69,6 +69,10 @@ struct DetailView: View {
         .inspector(isPresented: $inspectorShown) {
             inspectorContent
         }
+        .onAppear {
+            // 从敌人图鉴跳回某条成就时，直接展开详情面板
+            inspectorShown = model.selectedAchievementID != nil
+        }
         .onChange(of: model.selectedAchievementID) { _, newValue in
             model.selectionChanged(to: newValue)
             if newValue != nil {

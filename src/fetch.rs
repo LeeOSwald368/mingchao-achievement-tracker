@@ -6,8 +6,8 @@ use std::process::Command;
 use crate::json::Json;
 use crate::model::Achievement;
 use crate::util::{clean_inline, clean_lines, fnv1a_hex};
-
-pub const API_URL: &str = "https://api.kurobbs.com/wiki/core/catalogue/item/getEntryDetail";
+use crate::enemy::Enemy;
+pub const API_BASE: &str = "https://api.kurobbs.com/wiki/core/";
 const UA: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const HIDDEN_PREFIX: &str = "「隐藏成就」";
 
@@ -20,7 +20,7 @@ pub struct Pulled {
 
 /// Fetch the wiki entry and turn its tables into achievements.
 pub fn pull(wiki_item_id: &str) -> Result<Pulled, String> {
-    let body = post_form(wiki_item_id)?;
+    let body = post_form("catalogue/item/getEntryDetail", &format!("id={wiki_item_id}"))?;
     let root = Json::parse(&body).map_err(|e| format!("kurobbs 响应不是合法 JSON: {e}"))?;
     let code = root.get("code").and_then(|c| c.as_f64()).unwrap_or(0.0) as i64;
     if code != 200 {
@@ -67,7 +67,7 @@ pub fn pull(wiki_item_id: &str) -> Result<Pulled, String> {
     })
 }
 
-fn post_form(wiki_item_id: &str) -> Result<String, String> {
+fn post_form(api_path: &str, form: &str) -> Result<String, String> {
     let output = Command::new("curl")
         .args([
             "-sS",
@@ -86,8 +86,8 @@ fn post_form(wiki_item_id: &str) -> Result<String, String> {
             "-X",
             "POST",
             "--data",
-            &format!("id={wiki_item_id}"),
-            API_URL,
+            form,
+            &format!("{API_BASE}{api_path}"),
         ])
         .output()
         .map_err(|e| format!("无法执行 curl（需要系统里有 curl）: {e}"))?;
@@ -102,6 +102,175 @@ fn post_form(wiki_item_id: &str) -> Result<String, String> {
         return Err("kurobbs 返回了空响应".to_string());
     }
     Ok(text)
+}
+
+// ---------------------------------------------------------------- 敌人图鉴
+
+pub struct PulledEnemies {
+    pub catalogue_id: String,
+    pub title: String,
+    pub kinds: Vec<String>,
+    pub enemies: Vec<Enemy>,
+}
+
+/// 拉取库街区 wiki「敌人图鉴」catalogue（fid=1099 下的 sid=1158），带样貌图与分类标签。
+pub fn pull_enemies(catalogue_id: &str) -> Result<PulledEnemies, String> {
+    let mut enemies: Vec<Enemy> = Vec::new();
+    let mut seen: HashMap<String, ()> = HashMap::new();
+    let mut title = "敌人".to_string();
+    let mut kinds: Vec<String> = Vec::new();
+    let mut tags: HashMap<String, (String, String)> = HashMap::new();
+    let mut page = 1;
+    loop {
+        let body = post_form(
+            "catalogue/item/getPage",
+            &format!("catalogueId={catalogue_id}&page={page}&limit=1000"),
+        )?;
+        let root = Json::parse(&body).map_err(|e| format!("kurobbs 响应不是合法 JSON: {e}"))?;
+        let code = root.get("code").and_then(|c| c.as_f64()).unwrap_or(0.0) as i64;
+        if code != 200 {
+            return Err(format!(
+                "kurobbs 返回 code={code} msg={}",
+                root.str_or("msg", "")
+            ));
+        }
+        let data = root.get("data").ok_or("响应缺少 data")?;
+        if page == 1 {
+            if let Some(tree) = data.get("tagTree") {
+                title = tree.str_or("name", "敌人");
+                collect_tag_groups(tree, &mut tags, &mut kinds);
+            }
+        }
+        let total = data
+            .get("results")
+            .and_then(|r| r.get("total"))
+            .and_then(|t| t.as_f64())
+            .unwrap_or(0.0) as usize;
+        let records = data
+            .get("results")
+            .and_then(|r| r.get("records"))
+            .and_then(|r| r.as_arr())
+            .ok_or("响应缺少 results.records")?;
+        for rec in records {
+            if let Some(enemy) = record_to_enemy(rec, &tags) {
+                if seen.insert(enemy.id.clone(), ()).is_none() {
+                    enemies.push(enemy);
+                }
+            }
+        }
+        if records.is_empty() || enemies.len() >= total || page >= 20 {
+            break;
+        }
+        page += 1;
+    }
+    if enemies.is_empty() {
+        return Err("解析到 0 个敌人（图鉴接口结构可能变了）".to_string());
+    }
+    for e in &enemies {
+        for group in [&e.kind, &e.special] {
+            if !group.is_empty() && !kinds.contains(group) {
+                kinds.push(group.clone());
+            }
+        }
+    }
+    if !kinds.iter().any(|k| k == "其他") {
+        kinds.push("其他".to_string());
+    }
+    Ok(PulledEnemies {
+        catalogue_id: catalogue_id.to_string(),
+        title,
+        kinds,
+        enemies,
+    })
+}
+
+/// 把 tagTree（敌人 → 级别 / 种类 / 异相残象 / 梦魇残像 / 掉落素材 → 具体标签）拍平成
+/// 「标签 id → (分组名, 标签名)」，并记录「种类」标签的展示顺序。
+fn collect_tag_groups(
+    tree: &Json,
+    tags: &mut HashMap<String, (String, String)>,
+    kinds: &mut Vec<String>,
+) {
+    let Some(groups) = tree.get("children").and_then(|c| c.as_arr()) else {
+        return;
+    };
+    for group in groups {
+        let group_name = group.str_or("name", "");
+        let items = group.get("children").and_then(|c| c.as_arr());
+        if group_name == "种类" {
+            for tag in items.unwrap_or(&[]) {
+                let name = tag.str_or("name", "");
+                if !name.is_empty() && !kinds.contains(&name) {
+                    kinds.push(name);
+                }
+            }
+        } else if (group_name == "异相残象" || group_name == "梦魇残像") && !kinds.contains(&group_name) {
+            kinds.push(group_name.clone());
+        }
+        for tag in items.unwrap_or(&[]) {
+            if let Some(id) = tag.get("id").and_then(|x| x.as_f64()) {
+                tags.insert(
+                    format!("{}", id as i64),
+                    (group_name.clone(), tag.str_or("name", "")),
+                );
+            }
+        }
+    }
+}
+
+/// 一条图鉴记录 → Enemy。名字做 trim（wiki 里有「 风鳞蜃甲」这种多余空格）。
+fn record_to_enemy(rec: &Json, tags: &HashMap<String, (String, String)>) -> Option<Enemy> {
+    let name = clean_inline(&rec.str_or("name", ""));
+    if name.is_empty() {
+        return None;
+    }
+    let id = rec
+        .get("id")
+        .and_then(|x| x.as_f64())
+        .map(|n| format!("{}", n as i64))?;
+    let content = rec.get("content");
+    let image = content.map(|c| c.str_or("contentUrl", "")).unwrap_or_default();
+    // entryId 是 19 位整数，超出 f64 精度；content.linkId 是同一 id 的字符串，全精度。
+    let entry_id = content.map(|c| c.str_or("linkId", "")).unwrap_or_default();
+    let relate: Vec<String> = content
+        .and_then(|c| c.get("relateTagIds"))
+        .and_then(|x| x.as_arr())
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|x| {
+                    x.as_str()
+                        .map(String::from)
+                        .or_else(|| x.as_f64().map(|n| format!("{}", n as i64)))
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    let mut level = String::new();
+    let mut kind = String::new();
+    let mut special = String::new();
+    let mut materials = Vec::new();
+    for tag_id in &relate {
+        let Some((group, tag_name)) = tags.get(tag_id) else {
+            continue;
+        };
+        match group.as_str() {
+            "级别" if level.is_empty() => level = tag_name.clone(),
+            "种类" if kind.is_empty() => kind = tag_name.clone(),
+            "异相残象" | "梦魇残像" if special.is_empty() => special = group.clone(),
+            "掉落素材" => materials.push(tag_name.clone()),
+            _ => {}
+        }
+    }
+    Some(Enemy {
+        id,
+        name,
+        image,
+        entry_id,
+        level,
+        kind,
+        special,
+        materials,
+    })
 }
 
 /// Parse every `<details>` section in the filter component into achievements.
@@ -419,5 +588,58 @@ mod tests {
         assert_eq!(parse_reward("星声*5"), (Some("星声".into()), 5));
         assert_eq!(parse_reward(""), (None, 0));
         assert_eq!(parse_reward("—"), (None, 0));
+    }
+
+    // ------------------------------------------------------------ 敌人图鉴解析
+
+    const ENEMY_TREE: &str = r#"{"id":1158,"name":"敌人","children":[
+{"id":319,"name":"级别","children":[{"id":323,"name":"轻波"}]},
+{"id":432,"name":"种类","children":[{"id":433,"name":"呓语种"},{"id":1114,"name":"机傀"}]},
+{"id":525,"name":"异相残象","children":[{"id":526,"name":"异相残象"}]},
+{"id":625,"name":"掉落素材","children":[{"id":1115,"name":"机傀枢芯"}]},
+{"id":708,"name":"梦魇残像","children":[{"id":709,"name":"梦魇残像"}]}]}"#;
+
+    const ENEMY_RECORD: &str = r#"{"id":24204,"name":" 玉冥蛇 ","content":{
+  "contentUrl":"https://cdn.example/a.png",
+  "linkId":"1553881580937854976",
+  "relateTagIds":["323","1114","1115"]}}"#;
+
+    #[test]
+    fn parses_enemy_record_and_tags() {
+        let tree = Json::parse(ENEMY_TREE).unwrap();
+        let mut tags = HashMap::new();
+        let mut kinds = Vec::new();
+        collect_tag_groups(&tree, &mut tags, &mut kinds);
+        assert_eq!(
+            kinds,
+            vec!["呓语种".to_string(), "机傀".to_string(), "异相残象".to_string(), "梦魇残像".to_string()]
+        );
+        let rec = Json::parse(ENEMY_RECORD).unwrap();
+        let enemy = record_to_enemy(&rec, &tags).unwrap();
+        assert_eq!(enemy.id, "24204");
+        assert_eq!(enemy.name, "玉冥蛇"); // 前后空格被去掉
+        assert_eq!(enemy.image, "https://cdn.example/a.png");
+        assert_eq!(enemy.entry_id, "1553881580937854976");
+        assert_eq!(enemy.level, "轻波");
+        assert_eq!(enemy.kind, "机傀");
+        assert_eq!(enemy.special, "");
+        assert_eq!(enemy.materials, vec!["机傀枢芯".to_string()]);
+    }
+
+    #[test]
+    fn parses_enemy_without_kind() {
+        let tree = Json::parse(ENEMY_TREE).unwrap();
+        let mut tags = HashMap::new();
+        let mut kinds = Vec::new();
+        collect_tag_groups(&tree, &mut tags, &mut kinds);
+        let rec = Json::parse(
+            r#"{"id":17419,"name":"梦魇·振铎乐师","content":{"contentUrl":"","linkId":"","relateTagIds":[323,709]}}"#,
+        )
+        .unwrap();
+        let enemy = record_to_enemy(&rec, &tags).unwrap();
+        assert_eq!(enemy.kind, "");
+        assert_eq!(enemy.special, "梦魇残像");
+        assert_eq!(enemy.entry_id, "");
+        assert!(enemy.materials.is_empty());
     }
 }

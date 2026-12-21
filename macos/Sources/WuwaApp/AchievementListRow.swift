@@ -8,6 +8,8 @@ struct AchievementListRow: View {
     private var note: String { model.currentNote(achievement.id) }
     private var blocked: Bool { model.isBlocked(achievement.id) }
     private var partnerTitle: String? { model.exclusivePartner(of: achievement)?.title }
+    /// 成就文案里提到的敌人（列表里显示样貌缩略图）。
+    private var relatedEnemies: [Enemy] { model.enemies(in: achievement) }
 
     private var statusHelp: String {
         if blocked {
@@ -60,6 +62,22 @@ struct AchievementListRow: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .help("有备注")
+                    }
+                    if !relatedEnemies.isEmpty {
+                        HStack(spacing: 3) {
+                            ForEach(relatedEnemies.prefix(4)) { enemy in
+                                EnemyImage(enemy: enemy)
+                                    .frame(width: 22, height: 22)
+                                    .background(Theme.enemyImageBackdrop, in: Circle())
+                                    .clipShape(Circle())
+                            }
+                            if relatedEnemies.count > 4 {
+                                Text("+\(relatedEnemies.count - 4)")
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .help(relatedEnemies.map(\.name).joined(separator: "、"))
                     }
                 }
                 Text(achievement.description)

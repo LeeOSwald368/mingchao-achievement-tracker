@@ -1,0 +1,2536 @@
+{
+  "schema": 1,
+  "source": {
+    "catalogueId": "1158",
+    "title": "敌人",
+    "url": "https://wiki.kurobbs.com/mc/catalogue/list?fid=1099&sid=1158",
+    "fetchedAt": "2026-12-21T03:37:18Z",
+    "fingerprint": "2bef6969fff3371a"
+  },
+  "kinds": [
+    "呓语种",
+    "啸叫种",
+    "静默种",
+    "轰鸣种",
+    "噪声种",
+    "流浪者",
+    "残星会",
+    "特殊种类",
+    "受黑潮影响的残像",
+    "角斗士",
+    "罗伊族",
+    "其他",
+    "隧群",
+    "机傀",
+    "异相残象",
+    "梦魇残像"
+  ],
+  "enemies": [
+    {
+      "id": "24204",
+      "name": "玉冥蛇",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/444749c34b184b208d9099f1c1eab80020260929.png",
+      "entryId": "1553881580937854976",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "24205",
+      "name": "奇绽傀",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/817a022100d543d3be5a7a3f85432fb220260929.png",
+      "entryId": "1553885578620870656",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "24206",
+      "name": "绝息魄",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/5b9c12a8feae4719861bacaa8fb641a420260929.png",
+      "entryId": "1553884092335693824",
+      "level": "巨浪",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "24207",
+      "name": "解形煞",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2a50d8dbc91643db98011f9c373b4db520260929.png",
+      "entryId": "1553882217041805312",
+      "level": "巨浪",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "24202",
+      "name": "巡宵枪卫",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e5ba2e69a92647c9ae1fd990e931c70120260929.png",
+      "entryId": "1553874379743985664",
+      "level": "巨浪",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "24203",
+      "name": "天演溯心",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8b7656e4b48a4481b88ea70adb0fd93820260929.png",
+      "entryId": "1554443116282560512",
+      "level": "海啸",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "23531",
+      "name": "天傀劫煞",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/3d53ba2b96a84c5b87eeeb9f2671bbfe20260819.png",
+      "entryId": "1539286805353635840",
+      "level": "怒涛",
+      "kind": "其他",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "22841",
+      "name": "不熄猎手",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b0b8f69af17746bfa2ba08eee61d2a6020260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "22815",
+      "name": "千傀重楼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f222434c5c114035995a57e44d989bb820260709.png",
+      "entryId": "",
+      "level": "海啸",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "22816",
+      "name": "万囮牢·朽躯",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/29dc71f8f90340878c99dfc08f4aed0920260709.png",
+      "entryId": "",
+      "level": "怒涛",
+      "kind": "其他",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "22817",
+      "name": "霁息兽尊",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ca716702e94b4676868bf31de1f41a2a20260709.png",
+      "entryId": "",
+      "level": "巨浪",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22818",
+      "name": "霁息兽尊·首",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2c0139f96c7144419f884abcc2a3a4f620260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22819",
+      "name": "霁息兽尊·身",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0962a6862ff34f89ba586bf968f3481920260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22820",
+      "name": "心傀·恐",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/d8799935f0324b0daaf87a93ca66624c20260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22821",
+      "name": "心傀·悲",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f063d16776a94c3abaaea453160cf67520260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22822",
+      "name": "心傀·思",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/005a6be9e79345ea9917ede011c3278c20260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22823",
+      "name": "心傀·忧",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/5ce61d92ec12418ea0597ab84a226fea20260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22824",
+      "name": "心傀·怒",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/fc61476dac114ba0bbd8f3886e3232e320260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22825",
+      "name": "心傀·喜",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/17e106f74cf24556879ea7d8dfa822a120260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22826",
+      "name": "金庭候",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a7ee1455f9db4eb8ab0242d29df15a3c20260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22827",
+      "name": "石庭候",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c3be17293ba54e5e8e9f5d46ac7009c020260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22828",
+      "name": "瓷庭候",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4951982c430e4209a8766e2e35f4beb220260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "22829",
+      "name": "融躯战士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8cb392f9ff904dc489d44c97f10d183520260709.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "22814",
+      "name": "封庭械囿",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1b61492e70264b39b092fe5e187eb99420260709.png",
+      "entryId": "",
+      "level": "巨浪",
+      "kind": "机傀",
+      "special": "",
+      "materials": [
+        "机傀枢芯"
+      ]
+    },
+    {
+      "id": "21255",
+      "name": "达妮娅",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a067e2c9c5294da5b2a6bec81d50a67020260428.png",
+      "entryId": "1498660045417684992",
+      "level": "海啸",
+      "kind": "其他",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "19940",
+      "name": "辛吉勒姆",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/3e8d66edfc8f4a5b8eee6f440c31df5820260204.png",
+      "entryId": "",
+      "level": "海啸",
+      "kind": "其他",
+      "special": "异相残象",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "22145",
+      "name": "梦魇亚当·重锤",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e39d98c510de4a058044c6e8d27c005020260607.png",
+      "entryId": "1512506323755495424",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "19939",
+      "name": "无铭探索者",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f8fb361725f34accbdbc68b175551bd420260204.png",
+      "entryId": "",
+      "level": "怒涛",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "19414",
+      "name": "海维夏",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/490add36dd744107a98bc3f11f873f3820251225.png",
+      "entryId": "1452412551801966592",
+      "level": "怒涛",
+      "kind": "其他",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "19415",
+      "name": "炉芯机骸",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ba6ede3c671047678cb5d3d9a04aad2e20251225.png",
+      "entryId": "1452416096652361728",
+      "level": "怒涛",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "21256",
+      "name": "迷胧幻蛾",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a20a636169f04686a2c7d8709d6ef2be20260428.png",
+      "entryId": "1498671121364770816",
+      "level": "巨浪",
+      "kind": "其他",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "20831",
+      "name": "噬影人·喜忧",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c5e6ad1d4f0045239a8499cd67b36f8420260318.png",
+      "entryId": "1483921146857381888",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "20832",
+      "name": "噬影人·狂喜",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8bae15ea09034fbab87c3280d30cc36b20260318.png",
+      "entryId": "1483920541027917824",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "20830",
+      "name": "噬影人·悲戚",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ca5b0024786242eb8d4042e65d21d31820260318.png",
+      "entryId": "1483921995464056832",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "19936",
+      "name": "冠顶械隼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f86059c93f0f4186bb7e94371ec1aed620260204.png",
+      "entryId": "",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19937",
+      "name": "冠顶苍隼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/9c919e0cc7384b76978b3c7603c9a73a20260204.png",
+      "entryId": "",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19938",
+      "name": "格洛犸图",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/97a67901665e4bc8a1cc6ba683b2fee620260204.png",
+      "entryId": "",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19435",
+      "name": "莳植机麋",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6f2a0aa9c960443aa3c5b8b6f452eb5e20251225.png",
+      "entryId": "1452422912496656384",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19416",
+      "name": "双极·渊陨重锋",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/72b9e715d7e74527a3d16b1997f41cd820251225.png",
+      "entryId": "1452420450813501440",
+      "level": "巨浪",
+      "kind": "轰鸣种",
+      "special": "",
+      "materials": [
+        "锐棱声核"
+      ]
+    },
+    {
+      "id": "19432",
+      "name": "双极·星升辉铳",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2d78ff394eb447f4817c0426c02b6acf20251225.png",
+      "entryId": "1452419027887034368",
+      "level": "巨浪",
+      "kind": "轰鸣种",
+      "special": "",
+      "materials": [
+        "锐棱声核"
+      ]
+    },
+    {
+      "id": "19434",
+      "name": "矿岩机麋",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e5372f548ed84a8f824e15f7b28d769920251225.png",
+      "entryId": "1452430828700196864",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19433",
+      "name": "重工铁蹄",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/7e836ab2e36244edab3dfb0c9bf0ff8820251225.png",
+      "entryId": "1452432753021259776",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19440",
+      "name": "探隧重机",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a352b2a7837449669317e427173d288e20251225.png",
+      "entryId": "1452436025573244928",
+      "level": "巨浪",
+      "kind": "轰鸣种",
+      "special": "",
+      "materials": [
+        "锐棱声核"
+      ]
+    },
+    {
+      "id": "19439",
+      "name": "锯袭铁影",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/04f0738120d147f587ff77f913bf18e420251225.png",
+      "entryId": "1452438894191968256",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19436",
+      "name": "风鳞蜃甲",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/244acb5ec7354dc085c17c867403fc2c20251225.png",
+      "entryId": "1452696976937308160",
+      "level": "巨浪",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "19437",
+      "name": "霜鳞蜃甲",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b3acef5281844cbf9f24a50d727f334320251225.png",
+      "entryId": "1452440239179534336",
+      "level": "巨浪",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "19438",
+      "name": "隐迹铁影",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/85114e0a3b374661b4a938516cdd934c20251225.png",
+      "entryId": "1452701245820227584",
+      "level": "巨浪",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "20833",
+      "name": "残星·刑锯帽匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a36387deb63b4c1db850bc9e3d7599c620260318.png",
+      "entryId": "1483918475011964928",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "20834",
+      "name": "残星·餮餍袖匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b935ce297f57479b8f1486c111834ae820260318.png",
+      "entryId": "1483919685144166400",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "20835",
+      "name": "残星·扼拊爪匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ed523ad4b2d744d4bf3356aa51f28fcb20260318.png",
+      "entryId": "1483916479987851264",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "19447",
+      "name": "颤栗战士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/da4c57988e7c4c55b4240ba77a12140620251225.png",
+      "entryId": "1452710170462412800",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "19441",
+      "name": "雷杖流民",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ce0272ee1e3b4848bb75dbc444a4f0a720251225.png",
+      "entryId": "1452714650528444416",
+      "level": "人类敌对生物",
+      "kind": "罗伊族",
+      "special": "",
+      "materials": [
+        "隧体绳链"
+      ]
+    },
+    {
+      "id": "19934",
+      "name": "冰盈舞者",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b7c3d61d0c8940c2a62202d2334ef2de20260204.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "异相残象",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "19935",
+      "name": "影烁者",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b5ac1ecd545244f98ff996347be6a56420260204.png",
+      "entryId": "",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "19442",
+      "name": "执刃流民",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/7b8bfbc98e3e4407b604a9dc84163ac420251225.png",
+      "entryId": "1452712266171478016",
+      "level": "人类敌对生物",
+      "kind": "罗伊族",
+      "special": "",
+      "materials": [
+        "隧体绳链"
+      ]
+    },
+    {
+      "id": "19443",
+      "name": "噼啪啪",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/164863bb48ab40dc8005b5b8b16df51420251225.png",
+      "entryId": "1452703422861135872",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "异相残象",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "19444",
+      "name": "岩蛛S4型",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/44611b3875f04349bd75f969604ef9d520251225.png",
+      "entryId": "1452706698199457792",
+      "level": "轻波",
+      "kind": "轰鸣种",
+      "special": "",
+      "materials": [
+        "锐棱声核"
+      ]
+    },
+    {
+      "id": "19445",
+      "name": "矿岩熊蜂",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ba1905b8f5ee4384a1c544dd15debaff20251225.png",
+      "entryId": "1452708192982294528",
+      "level": "",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "19446",
+      "name": "莳植熊蜂",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a7bd97ea88e043b59ffb2a7abb9375e220251225.png",
+      "entryId": "1452708931035422720",
+      "level": "轻波",
+      "kind": "隧群",
+      "special": "",
+      "materials": [
+        "隧花声核"
+      ]
+    },
+    {
+      "id": "17969",
+      "name": "鸣式·利维亚坦",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f785c3bad3a74eddb858c14dd42f25ad20250930.png",
+      "entryId": "1418654047318814720",
+      "level": "海啸",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "17413",
+      "name": "梦魇·赫卡忒",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f11e1e5f079c4e759559f0f70b1e90b920250719.png",
+      "entryId": "1396234800586039296",
+      "level": "海啸",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "16370",
+      "name": "芙露德莉斯",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c067275e240842a9b0a9513704cc37f020250325.png",
+      "entryId": "1353877379389235200",
+      "level": "海啸",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "15789",
+      "name": "赫卡忒",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/179cc8d36b264c43bb97137efa03393920241231.png",
+      "entryId": "1322716265132314624",
+      "level": "海啸",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "14264",
+      "name": "角",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1af8aa7cf9a84d7681282c99458044fb20240627.png",
+      "entryId": "1256018359385735168",
+      "level": "海啸",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "11537",
+      "name": "无妄者",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6fccdf533c3c400aa1934cbfdc4a799e20240513.jpg",
+      "entryId": "1232846129915834368",
+      "level": "海啸",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "11613",
+      "name": "鸣钟之龟",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/27b027dd9fe141d6a9305325a68dfa7620240513.png",
+      "entryId": "1227030988259934208",
+      "level": "海啸",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "11570",
+      "name": "伤痕",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1e1f18247d63470cbf1277817ead2a4f20240513.png",
+      "entryId": "1227230299249786880",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "角色技能升级材料"
+      ]
+    },
+    {
+      "id": "17624",
+      "name": "海之女",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f70bd873a8b04d43ab6848f5736ed65620250826.png",
+      "entryId": "1408529521872621568",
+      "level": "怒涛",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "17625",
+      "name": "伪作的神王",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/7624e02ef41f43ba8af50cabe821114e20250826.png",
+      "entryId": "1408509911861448704",
+      "level": "怒涛",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "17414",
+      "name": "芬莱克",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/678607ec69ea498bb66b1c8190469f6e20250719.png",
+      "entryId": "1396238532986425344",
+      "level": "怒涛",
+      "kind": "",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "16994",
+      "name": "梦魇·凯尔匹",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a27d12abdf524572b202efd851f9ec1b20250609.png",
+      "entryId": "1380298866570055680",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "16371",
+      "name": "梦魇·辉萤军势",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f9b0114fe19c47c0827d39ac9c8f9b9020250325.png",
+      "entryId": "1353877351769743360",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "15768",
+      "name": "梦魇·飞廉之猩",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b963d90f9faa4bf881f7b6a59c4d372820241231.png",
+      "entryId": "1322727482537168896",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "15769",
+      "name": "梦魇·朔雷之鳞",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/3377523760ec4ca383351792df1dcf4620241231.png",
+      "entryId": "1322726637285396480",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "15770",
+      "name": "梦魇·云闪之鳞",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/aa56d123d5e54008a5b1c7dae621e7f020241231.png",
+      "entryId": "1322728952251797504",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "15772",
+      "name": "梦魇·燎照之骑",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ccc184c057394d4492b341d2596c538220241231.png",
+      "entryId": "1322731215075459072",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "15773",
+      "name": "梦魇·哀声鸷",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/279f1b7790b24690a62acb451f10bbf420241231.png",
+      "entryId": "1322731978325540864",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "15771",
+      "name": "梦魇·无冠者",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0736a16518814146a59b5fe1f20d9f3820241231.png",
+      "entryId": "1322730494224953344",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "15767",
+      "name": "梦魇·无常凶鹭",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1c6e902c8d1544308bc63b501d24cee020241231.png",
+      "entryId": "1322724875584294912",
+      "level": "怒涛",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "16986",
+      "name": "荣耀狮像",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4a8da6fd66ea483ea7d31d0ca8ef4c5d20250609.png",
+      "entryId": "1380302058795745280",
+      "level": "怒涛",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "15790",
+      "name": "异构武装",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c6a2ab7b59f74532ae1c51270913fecf20241231.png",
+      "entryId": "1322716255687589888",
+      "level": "怒涛",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "15785",
+      "name": "叹息古龙",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6859117bdf5d47729638f08c85c3ff9520241231.png",
+      "entryId": "1322716221248159744",
+      "level": "怒涛",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "15766",
+      "name": "罗蕾莱",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0cc560c600ca44d3b08ca365e55a37d020241231.png",
+      "entryId": "1322715698535223296",
+      "level": "怒涛",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "15136",
+      "name": "无归的谬误",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/21d55be8141f451f99e6cb07997f811920240925.png",
+      "entryId": "1288173115538280448",
+      "level": "怒涛",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11614",
+      "name": "辉萤军势",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6fbd934e0bbf4dbb8089cdf37a9fd5b520240513.png",
+      "entryId": "1227029590562652160",
+      "level": "怒涛",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11615",
+      "name": "燎照之骑",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0b026c2bfc2d4341b3e828cd490903ba20240513.png",
+      "entryId": "1227028570709245952",
+      "level": "怒涛",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11616",
+      "name": "哀声鸷",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ee2aff28a2a748b5974da75980851f1120240513.png",
+      "entryId": "1227029976484757504",
+      "level": "怒涛",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11252",
+      "name": "无冠者",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0088a051980945cca5474fee1c2792d720240427.png",
+      "entryId": "1226961704338931712",
+      "level": "怒涛",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11617",
+      "name": "无常凶鹭",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e1a11bba4d9942389a160ce7ce898b7920240513.png",
+      "entryId": "1227029058980757504",
+      "level": "怒涛",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11605",
+      "name": "飞廉之猩",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/25fb430015d8451987e4d3d504fcbbde20240513.png",
+      "entryId": "1227003777389772800",
+      "level": "怒涛",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11610",
+      "name": "聚械机偶",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b5af31fc32f94b0e93c878b2a2122de420240513.png",
+      "entryId": "1227234496137478144",
+      "level": "怒涛",
+      "kind": "轰鸣种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "13865",
+      "name": "云闪之鳞",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/3e8ff85ad6e34d029e6c97bb091492ce20240612.png",
+      "entryId": "1227233918296604672",
+      "level": "怒涛",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "11538",
+      "name": "朔雷之鳞",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/687ae9a5584a4c8f99473889c1ed09c820240513.png",
+      "entryId": "1227015724118130688",
+      "level": "怒涛",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "角色等级突破材料"
+      ]
+    },
+    {
+      "id": "17415",
+      "name": "裁夺者",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c04a4ac1be04428e9836467115974ec120250719.png",
+      "entryId": "1396237051330375680",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "17416",
+      "name": "残星·深海造匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f29e89e202ed4b80a51d93f9b1b9a27220250719.png",
+      "entryId": "1396235237727121408",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "16988",
+      "name": "冥冠角斗家",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/11405c311c1a4832a8ec3ff37fd03e2220250609.png",
+      "entryId": "1380670040407822336",
+      "level": "巨浪",
+      "kind": "角斗士",
+      "special": "",
+      "materials": [
+        "啸叫声核",
+        "呓语声核",
+        "聚方声核",
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16989",
+      "name": "雷冠角斗家",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/93e73cd535484e1bbdca08f4f8ca33af20250609.png",
+      "entryId": "1380670046465142784",
+      "level": "巨浪",
+      "kind": "角斗士",
+      "special": "",
+      "materials": [
+        "啸叫声核",
+        "呓语声核",
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16990",
+      "name": "凛冠角斗家",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/53aa5c35c866477ea32545d4de824eea20250609.png",
+      "entryId": "1380670032217092096",
+      "level": "巨浪",
+      "kind": "角斗士",
+      "special": "",
+      "materials": [
+        "啸叫声核",
+        "聚方声核",
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16991",
+      "name": "耀冠角斗家",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/086b0679f4c748669027bf88cf05714020250609.png",
+      "entryId": "1380669338587516928",
+      "level": "巨浪",
+      "kind": "角斗士",
+      "special": "",
+      "materials": [
+        "啸叫声核",
+        "呓语声核",
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "16993",
+      "name": "羽冠角斗家",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/588a3e8239e64e898029b04eff48e05f20250609.png",
+      "entryId": "1380667452479946752",
+      "level": "巨浪",
+      "kind": "角斗士",
+      "special": "",
+      "materials": [
+        "啸叫声核",
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "16992",
+      "name": "炽冠角斗家",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a3c10d7d3a404ed2a8359d79663b0a3620250609.png",
+      "entryId": "1380667433233661952",
+      "level": "巨浪",
+      "kind": "角斗士",
+      "special": "",
+      "materials": [
+        "啸叫声核",
+        "呓语声核",
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "18433",
+      "name": "梦魇·刺玫菇",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/39fde9e3022040b7978a67f288a9f00820251114.png",
+      "entryId": "1431452266833649664",
+      "level": "巨浪",
+      "kind": "静默种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17970",
+      "name": "梦魇·绿熔蜥",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/df4faddcf48e49de89890dd8297f810520250930.png",
+      "entryId": "1418263923211710464",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17626",
+      "name": "梦魇·青羽鹭",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ad65cd84a1fa40e9971dfc22caeb644f20250826.png",
+      "entryId": "1408550341311352832",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17627",
+      "name": "梦魇·紫羽鹭",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/55bb7905419141ab9a13a4a18da862c020250826.png",
+      "entryId": "1408537850773319680",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17419",
+      "name": "梦魇·振铎乐师",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a36d0191a5e94105aa3ae1868259fcdc20250719.png",
+      "entryId": "",
+      "level": "巨浪",
+      "kind": "呓语种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17628",
+      "name": "蚀脊龙",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e94e80d186384df294823cb1153ea7d320250826.png",
+      "entryId": "1408535127189434368",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16984",
+      "name": "传道者的遗形",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2cb67a3f85cc45bb9d2f31b084d3326b20250609.png",
+      "entryId": "1380294780882497536",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16987",
+      "name": "角鳄",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/839245fb162c430894fe299425029f2520250609.png",
+      "entryId": "1380295388398071808",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16378",
+      "name": "荣光节使",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0b3ce6ad67574568958211c892f2ff5e20250325.png",
+      "entryId": "1353877426721955840",
+      "level": "巨浪",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16083",
+      "name": "重塑雕像的拳砾",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/22a002ee52094a6f8b0d03fd0dad83ac20250211.png",
+      "entryId": "1338642687955308544",
+      "level": "巨浪",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "16084",
+      "name": "飓力熊",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/9e0f7e5a05214ed38134cda696e47fa220250211.png",
+      "entryId": "1338641531962486784",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "15782",
+      "name": "巡游骑士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/77a4df18dc8c474b8e14bd331404df7220241231.png",
+      "entryId": "1322697714836066304",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15786",
+      "name": "幻昼骑士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/7cbb27d6fa494dfab70ef2bfc785591f20241231.png",
+      "entryId": "1322332292970336256",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15781",
+      "name": "暗夜骑士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/5dcedfa454354700af17d7121b86b80020241231.png",
+      "entryId": "1322700490397761536",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15780",
+      "name": "持刃贵族",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/cac190560b7d4f53b40b71d9a3f8e65c20241231.png",
+      "entryId": "1322703150210805760",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15784",
+      "name": "凝水贵族",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a728bcb16bce497faab7d31e1f125dc120241231.png",
+      "entryId": "1322344154802933760",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15787",
+      "name": "毒冠贵族",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2927955ac6dd4d4f9c9b1c4da14263b820241231.png",
+      "entryId": "1322340318982750208",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15788",
+      "name": "琉璃刀伶",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ccb818ea5d964a5d856a8bfe735c630220241231.png",
+      "entryId": "1322706668150374400",
+      "level": "巨浪",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15783",
+      "name": "浮灵偶",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/cf01fb298e4c4a1faf7d3c8e01d9d62a20241231.png",
+      "entryId": "1322704406379687936",
+      "level": "巨浪",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15774",
+      "name": "巨布偶",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8b69c73ca2a0402486cc9e1d4f84441920241231.png",
+      "entryId": "1322708463096582144",
+      "level": "巨浪",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "14265",
+      "name": "游鳞机枢",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/57ebffd4d53444229304715241900f9620240627.png",
+      "entryId": "1256024165045026816",
+      "level": "巨浪",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "14266",
+      "name": "雪鬃狼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/fa2eec87fc08456d89e076df1adb104a20240627.png",
+      "entryId": "1256016136946282496",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11618",
+      "name": "巡哨机傀",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ec8aa788b1e0415aa2bc84388fe248a220240513.png",
+      "entryId": "1227028069330534400",
+      "level": "巨浪",
+      "kind": "轰鸣种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11621",
+      "name": "绿熔蜥",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e11f950c7f9d4c9b944625868230f4be20240513.png",
+      "entryId": "1227008884743421952",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "14263",
+      "name": "踏光兽",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/87647fca3bb14f99ba58e72a4466063320240627.png",
+      "entryId": "1256022144191610880",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "异相残象",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11601",
+      "name": "磐石守卫",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/50511bb546364eec97a59bb1c0cafccf20240513.png",
+      "entryId": "1226957981646667776",
+      "level": "巨浪",
+      "kind": "呓语种",
+      "special": "异相残象",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11622",
+      "name": "暗鬃狼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/35c351f04a274b85aee6c53fd059d39820240513.png",
+      "entryId": "1227011679022301184",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11623",
+      "name": "刺玫菇",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/751eefe8b52f48acacb734aaa4e9d57720240513.png",
+      "entryId": "1227009666205171712",
+      "level": "巨浪",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11602",
+      "name": "振铎乐师",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a473d79fc1724a66ac541e3277717b7920240513.png",
+      "entryId": "1226956086601400320",
+      "level": "巨浪",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11603",
+      "name": "冥渊守卫",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/caa430df13ec49f69e19f0704bd7d17d20240513.png",
+      "entryId": "1226958832083746816",
+      "level": "巨浪",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "17531",
+      "name": "躁乱戏猿",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2e5d8f8428024857ab805f109897cbdf20250730.png",
+      "entryId": "1255313890260062208",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11606",
+      "name": "嚣风戏猿",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/437b7f265e4a4b16920ff9d1cc943c6620240513.png",
+      "entryId": "1226999861214265344",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11600",
+      "name": "车刃镰",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4c9c62051a3041e294a2354b09c9369120240513.png",
+      "entryId": "1226959098728235008",
+      "level": "巨浪",
+      "kind": "轰鸣种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11624",
+      "name": "青羽鹭",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/d61bf7825e6b4acdac27bdab521de81c20240513.png",
+      "entryId": "1227008397986054144",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11604",
+      "name": "奏谕乐师",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0bf1026201f64291905d4cad8a1d356920240513.png",
+      "entryId": "1226955741741531136",
+      "level": "巨浪",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11625",
+      "name": "紫羽鹭",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/59795133a0214873890b2f039a46a9c820240513.png",
+      "entryId": "1227007739853619200",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11619",
+      "name": "箭簇熊",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0409d9ae5bee427b880963eee080f35f20240513.png",
+      "entryId": "1227012071244251136",
+      "level": "巨浪",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11607",
+      "name": "坚岩斗士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6df596607ede41c2acc3e50256219fa320240513.png",
+      "entryId": "1226955174109593600",
+      "level": "巨浪",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11571",
+      "name": "流放者首领",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/31e8d86923864aeeb614cec54fa893cc20240513.png",
+      "entryId": "1227012850344607744",
+      "level": "人类敌对生物",
+      "kind": "流浪者",
+      "special": "",
+      "materials": [
+        "流放者镣环"
+      ]
+    },
+    {
+      "id": "11572",
+      "name": "处刑人",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b1226c4860e64e2ebb4bc555e92bc3b820240513.png",
+      "entryId": "1227024097601470464",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "18434",
+      "name": "梦魇·呜咔咔",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/996a015eb9f147f5af90b5206eed403920251114.png",
+      "entryId": "1431443846047920128",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "18435",
+      "name": "梦魇·侏侏鸵",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4d5cbe2583aa4685a8760c4a8bb6cf5820251114.png",
+      "entryId": "1431448125076860928",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17971",
+      "name": "梦魇·刺玫菇（稚形）",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ac0ac29345be41b8bf5899c43801459920250930.png",
+      "entryId": "1418259016472834048",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17972",
+      "name": "梦魇·绿熔蜥（稚形）",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/fbac78e3ef8a49abaf621d1619b77ce520250930.png",
+      "entryId": "1418261906696589312",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17629",
+      "name": "梦魇·巡徊猎手",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/3bdc6f8615004bfc922fcd774b4765be20250826.png",
+      "entryId": "1408561495637831680",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17630",
+      "name": "梦魇·惊蛰猎手",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b10669be6f4f4fe5ad5bc449e307774f20250826.png",
+      "entryId": "1408564066087677952",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17631",
+      "name": "梦魇·咕咕河豚",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4ed8b60e9cb747c7bad2a823cf2fef4320250826.png",
+      "entryId": "1408547102939566080",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17632",
+      "name": "梦魇·啾啾河豚",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/02e9b355bd8c4203aa0e3a183f3c1d4520250826.png",
+      "entryId": "1408538151244869632",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17418",
+      "name": "梦魇·审判战士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f40bcbc6e6854771a20341442230f6cc20250719.png",
+      "entryId": "1396233257786810368",
+      "level": "轻波",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "17417",
+      "name": "梦魇·破霜猎手",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/9d13ea6867fe4656a9325d09a283464e20250719.png",
+      "entryId": "1396227823271563264",
+      "level": "轻波",
+      "kind": "",
+      "special": "梦魇残像",
+      "materials": []
+    },
+    {
+      "id": "16985",
+      "name": "苦信者的作俑",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/9c824228dcde4210bfa77236fa6c07e020250609.png",
+      "entryId": "1380293314491170816",
+      "level": "轻波",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16983",
+      "name": "小翼龙·热熔",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f6169b8a10514f4da0b918a4315e7b2e20250609.png",
+      "entryId": "1380289631980339200",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16982",
+      "name": "小翼龙·湮灭",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/7b9c68eb9d8e4eebba04d462e57ee82020250609.png",
+      "entryId": "1380292122929971200",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16981",
+      "name": "小翼龙·衍射",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c02cfe79a982457f9eb8842cbfa08c9220250609.png",
+      "entryId": "1380291075947806720",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16372",
+      "name": "小翼龙·冷凝",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b2de2064b58045e5a25ef16f4510ab2920250527.png",
+      "entryId": "1353877514636754944",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16373",
+      "name": "小翼龙·导电",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1407e9f5a717433cb03f950ee900c21620250325.png",
+      "entryId": "1354110811597963264",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16374",
+      "name": "小翼龙·气动",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1782765afe204844bfe54ead0c8da6fd20250325.png",
+      "entryId": "1353877498863984640",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16375",
+      "name": "卫冕节使",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4e3859c2f5604b06b333513c10e9711320250325.png",
+      "entryId": "1353877508045316096",
+      "level": "轻波",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16376",
+      "name": "赦罪节使",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/889c94390e0f4568b7c02ae87561638220250325.png",
+      "entryId": "1353877503718981632",
+      "level": "轻波",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16377",
+      "name": "慈悲节使",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8e8dfb4cef524e74a94ccd5926e4c5cd20250325.png",
+      "entryId": "1353877511321067520",
+      "level": "轻波",
+      "kind": "特殊种类",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "16085",
+      "name": "愚金幼岩",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/cdd9d31795f74d438308a7e74ceccb2720250211.png",
+      "entryId": "1338637633638633472",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "16086",
+      "name": "釉变幼岩",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2bb85cd844c9488dab89c0494fea3e4f20250211.png",
+      "entryId": "1338638923098570752",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "16087",
+      "name": "气动棱镜",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6324360b385a4e98a548eaa3369f361920250211.png",
+      "entryId": "1338640181851144192",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15775",
+      "name": "雷鬃狼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f2d8016c2d6147829c9e68470ce740e120241231.png",
+      "entryId": "1322710669696745472",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "15776",
+      "name": "霜鬃狼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/2e6a5995202242218b9164e34a470f1920241231.png",
+      "entryId": "1322710648282828800",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "15777",
+      "name": "云海妖精",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ee0f778de6714af19ce994c03101879920241231.png",
+      "entryId": "1321999528808988672",
+      "level": "轻波",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15778",
+      "name": "风鬃狼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/39c7476d443c41c8bdc1de146ea6ddb620241231.png",
+      "entryId": "1322710269688172544",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "15779",
+      "name": "幽翎火",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/46d287ef65d34b5e96b140d57c32b04f20241231.png",
+      "entryId": "1321993476830121984",
+      "level": "轻波",
+      "kind": "受黑潮影响的残像",
+      "special": "",
+      "materials": [
+        "潮蚀钒核"
+      ]
+    },
+    {
+      "id": "15765",
+      "name": "欺诈奇藏",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/14da9933365f47cf888ba97e5da9179f20241231.png",
+      "entryId": "1322008515759620096",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "异相残象",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15760",
+      "name": "浮灵偶·莱特",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/dfe60a14f67c4b9f99caaee77bec0d6c20241231.png",
+      "entryId": "1321998267845373952",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15761",
+      "name": "浮灵偶·蕾弗",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f128f033001946bd8294601593a2b81c20241231.png",
+      "entryId": "1321991574902206464",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15759",
+      "name": "浮灵偶·海德",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/ccf7e5b4547e48589dd2f4426040df0720241231.png",
+      "entryId": "1321988104437256192",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15764",
+      "name": "寂寞小姐",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8c3938b8a83c4f9c8326c3e87c91f19120241231.png",
+      "entryId": "1322007124494405632",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15762",
+      "name": "魔术先生",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/7b4f8026ba924fa69349660e2f16a92720241231.png",
+      "entryId": "1322003652789293056",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "15763",
+      "name": "工头布偶",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/191bc5472cc547e69349a3c676d4529920241231.png",
+      "entryId": "1322005795769405440",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11611",
+      "name": "寒霜陆龟",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/01af5efbef3047a2b3dea0833303ad6220240513.png",
+      "entryId": "1226998834452840448",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "异相残象",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11594",
+      "name": "咕咕河豚",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c288088c12d34f50a921da9ae9b0a0ed20240513.png",
+      "entryId": "1226965454671659008",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "异相残象",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11626",
+      "name": "叮咚咚",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/aeaf2cbbaf5749e99e1098381f5cb8ad20240513.png",
+      "entryId": "1227236100454563840",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "异相残象",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11586",
+      "name": "冷凝棱镜",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1f7758fb1dae4d3db47b0c962603765320240513.png",
+      "entryId": "1226947288709021696",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "17545",
+      "name": "破霜猎手",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/362934206c2c41c6b5250dc5949cf52520250805.png",
+      "entryId": "1226922933530738688",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11587",
+      "name": "惊蛰猎手",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/16126504c55a4b69a08fb94795add57120240513.png",
+      "entryId": "1240047530081632256",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11573",
+      "name": "鸣泣战士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/228bff796477428d8e816939dddadeea20240513.png",
+      "entryId": "1226944895225249792",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "14267",
+      "name": "融火虫",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6ff40baf740448499fe5fcb0e889d76d20240627.png",
+      "entryId": "1256021438701125632",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11608",
+      "name": "火鬃狼",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a9774b1f33f04cc1879b08c73d1fc6e020240513.png",
+      "entryId": "1226999164238381056",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11588",
+      "name": "热熔棱镜",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/41fbeb44db3344a8a1bbec6ec0cc5f5420240513.png",
+      "entryId": "1226952939963236352",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11595",
+      "name": "绿熔蜥（稚形）",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/83e691391a394e9a917fbd638130030220240513.png",
+      "entryId": "1226967132271624192",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11574",
+      "name": "咔嚓嚓",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8adee44d5b5b41f9b06e058d8f1bd3a620240513.png",
+      "entryId": "1226945933982384128",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11575",
+      "name": "阿兹兹",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1291b08973604c3aacb1b7f45287a89520240513.png",
+      "entryId": "1226946247863123968",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11589",
+      "name": "衍射棱镜",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/cf6a18730ecf4e52bd44f9f4bf24a62820240513.png",
+      "entryId": "1226953247288279040",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11609",
+      "name": "通行灯偶",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/1b24b6d8252a422eaf6208f11b3c033c20240513.png",
+      "entryId": "1226954291246350336",
+      "level": "轻波",
+      "kind": "噪声种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11596",
+      "name": "游弋蝶",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/0d3dfbbf7936470abbbad714df78370320240513.png",
+      "entryId": "1226966438571491328",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11590",
+      "name": "呜咔咔",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/05712c9e64c74878bda801e08a0427a720240513.png",
+      "entryId": "1226947020688801792",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11597",
+      "name": "遁地鼠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/6ae338abc78e4e74b39de1bf2f61b09720240513.png",
+      "entryId": "1226966881880064000",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11591",
+      "name": "湮灭棱镜",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/bebb75818fe04384a2656754d155a07820240513.png",
+      "entryId": "1226953534400970752",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11576",
+      "name": "刺玫菇（稚形）",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/fb7801d9fddc49a992d5064028bf12dd20240513.png",
+      "entryId": "1220477027467403264",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11577",
+      "name": "巡徊猎手",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4ff5c395e8444e209a446ebe6b8c10d120240513.png",
+      "entryId": "1226927470903640064",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11598",
+      "name": "啾啾河豚",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/f111df5c44bb4cc89d171e6d517bc17120240513.png",
+      "entryId": "1226966194215534592",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11578",
+      "name": "呼咻咻",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e10103c0ecf349c8bfd1df2c4b031e3c20240513.png",
+      "entryId": "1226946719164481536",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11592",
+      "name": "幼猿",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/817c0be30f544d3685dad5610b34bbc320240513.png",
+      "entryId": "1226995155960152064",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11579",
+      "name": "审判战士",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/e9e3827881ec4d9ebf9db4f7c0698de520240513.png",
+      "entryId": "1226945698929393664",
+      "level": "轻波",
+      "kind": "呓语种",
+      "special": "",
+      "materials": [
+        "呓语声核"
+      ]
+    },
+    {
+      "id": "11580",
+      "name": "先锋幼岩",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/11ecf9b4724648828b94157a171da93d20240513.png",
+      "entryId": "1226911879450935296",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11593",
+      "name": "裂变幼岩",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/8eaae07b835940bfb8befbdaa5a351db20240513.png",
+      "entryId": "1226922489102286848",
+      "level": "轻波",
+      "kind": "静默种",
+      "special": "",
+      "materials": [
+        "聚方声核"
+      ]
+    },
+    {
+      "id": "11612",
+      "name": "晶螯蝎",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/5abbc16799ae484d96006e78a952225520240513.png",
+      "entryId": "1226998510346387456",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11599",
+      "name": "碎獠猪",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/4eaf0b650bd34d89a2ae1d56f55c618f20240513.png",
+      "entryId": "1226966670763966464",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "14268",
+      "name": "侏侏鸵",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/cc0b2fae3fb1410bba0cd214c75ddef620240627.png",
+      "entryId": "1256022877566103552",
+      "level": "轻波",
+      "kind": "啸叫种",
+      "special": "",
+      "materials": [
+        "啸叫声核"
+      ]
+    },
+    {
+      "id": "11581",
+      "name": "残星·枭面造匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/c3e699305b114b8aa9e2a4eb6ff89bb620240513.png",
+      "entryId": "1227026355542114304",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "11372",
+      "name": "残星-枪支造匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/9445459aff104deb82ae2c153152fe5e20240504.png",
+      "entryId": "1227026636645867520",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "11582",
+      "name": "残星·重锤造匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/b76ed24d6c7f478fa6352194dfed2fdb20240513.png",
+      "entryId": "1227026142924455936",
+      "level": "人类敌对生物",
+      "kind": "残星会",
+      "special": "",
+      "materials": [
+        "残星会面罩"
+      ]
+    },
+    {
+      "id": "11583",
+      "name": "流放者工匠",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/7c7b1cbdb9144898be8152ef98f64c8920240513.png",
+      "entryId": "1227023815274479616",
+      "level": "人类敌对生物",
+      "kind": "流浪者",
+      "special": "",
+      "materials": [
+        "流放者镣环"
+      ]
+    },
+    {
+      "id": "11584",
+      "name": "流放者1",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/a64ce59476cf45aa956cb3ac6b24805120240513.png",
+      "entryId": "1227025266965037056",
+      "level": "人类敌对生物",
+      "kind": "流浪者",
+      "special": "",
+      "materials": [
+        "流放者镣环"
+      ]
+    },
+    {
+      "id": "11585",
+      "name": "流放者2",
+      "image": "https://prod-alicdn-community.kurobbs.com/forum/eeebe4c4eda9416a8f4b8f319fed5e3e20240513.png",
+      "entryId": "1227025526378545152",
+      "level": "人类敌对生物",
+      "kind": "流浪者",
+      "special": "",
+      "materials": [
+        "流放者镣环"
+      ]
+    }
+  ]
+}

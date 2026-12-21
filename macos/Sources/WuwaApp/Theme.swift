@@ -16,6 +16,10 @@ enum Theme {
     /// 隐藏成就徽标的红色（对齐 wuwatracker 的 destructive 红胶囊）。
     static let hiddenBadge = Color(red: 0.79, green: 0.25, blue: 0.23)
 
+    /// 敌人样貌图 / 图鉴卡片的底色（浅色、深色模式自适应）。
+    static let enemyImageBackdrop = Color.primary.opacity(0.05)
+    static let enemyCardBackground = Color.primary.opacity(0.05)
+
     static func sectionSymbol(_ name: String) -> String {
         switch name {
         case "索拉漫行": "sparkles"

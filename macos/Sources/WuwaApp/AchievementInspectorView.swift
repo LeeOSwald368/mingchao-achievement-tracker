@@ -61,6 +61,36 @@ struct AchievementInspectorView: View {
                 }
                 LabeledContent("ID", value: achievement.id)
             }
+            let relatedEnemies = model.enemies(in: achievement)
+            if !relatedEnemies.isEmpty {
+                Section("涉及敌人（\(relatedEnemies.count)）") {
+                    ForEach(relatedEnemies) { enemy in
+                        Button {
+                            model.openEnemy(enemy)
+                        } label: {
+                            HStack(spacing: Theme.spacingM) {
+                                EnemyImage(enemy: enemy)
+                                    .frame(width: 44, height: 44)
+                                    .background(Theme.enemyImageBackdrop, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(enemy.name)
+                                        .font(.callout.weight(.medium))
+                                    Text(enemy.caption.isEmpty ? "—" : enemy.caption)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "chevron.right")
+                                    .font(.caption)
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .help("在敌人图鉴里查看「\(enemy.name)」")
+                    }
+                }
+            }
             Section("备注") {
                 TextField("攻略 / 注意事项 / 进度…", text: $model.noteDraft, axis: .vertical)
                     .lineLimit(4...10)
