@@ -8,3 +8,7 @@
 # Xcode / SwiftPM local state
 *.xcuserstate
 .swiftpm/
+
+# 运行期生成的本地数据与导出产物（App / CLI 会自动重新生成）
+/data/
+/web/
