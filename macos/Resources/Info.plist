@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>鸣潮成就合集</string>
+    <string>鸣朝成就标注系统</string>
     <key>CFBundleDisplayName</key>
-    <string>鸣潮成就合集</string>
+    <string>鸣朝成就标注系统</string>
     <key>CFBundleIdentifier</key>
     <string>local.wuwa.achievements</string>
     <key>CFBundleIconFile</key>

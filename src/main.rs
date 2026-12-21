@@ -1,4 +1,4 @@
-//! wuwa — 鸣潮成就合集自动拉取 + 进度标注工具（Rust, std-only）
+//! wuwa — 鸣朝成就标注系统的命令行引擎（Rust, std-only）
 
 mod commands;
 mod dashboard;

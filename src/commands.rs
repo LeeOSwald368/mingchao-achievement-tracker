@@ -833,7 +833,7 @@ pub fn cmd_dashboard(args: &[String]) -> Result<i32, String> {
 
 pub fn help_text() -> String {
     let mut s = String::new();
-    s.push_str("wuwa — 鸣潮成就合集拉取 / 标注工具\n\n");
+    s.push_str("wuwa — 鸣朝成就标注系统（命令行引擎）\n\n");
     s.push_str("用法: wuwa <命令> [参数]\n\n");
     s.push_str("命令:\n");
     s.push_str("  update [--id <wikiId>] [--check] [--data <path>]   拉取库街区 wiki 最新成就合集并更新本地数据\n");

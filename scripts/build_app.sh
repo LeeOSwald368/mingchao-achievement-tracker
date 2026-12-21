@@ -1,9 +1,9 @@
 #!/bin/bash
-# 构建 macOS 原生 App：Rust 引擎 (wuwa) + SwiftUI 界面，打包成 dist/鸣潮成就合集.app
+# 构建 macOS 原生 App：Rust 引擎 (wuwa) + SwiftUI 界面，打包成 dist/鸣朝成就标注系统.app
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-APP="$ROOT/dist/鸣潮成就合集.app"
+APP="$ROOT/dist/鸣朝成就标注系统.app"
 
 echo "==> 1/3 构建 Rust 引擎 (wuwa)"
 cd "$ROOT"

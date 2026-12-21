@@ -5,7 +5,7 @@ struct WuwaApp: App {
     @State private var model = AppModel()
 
     var body: some Scene {
-        WindowGroup("鸣潮成就合集") {
+        WindowGroup("鸣朝成就标注系统") {
             ContentView()
                 .environment(model)
         }
