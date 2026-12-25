@@ -45,7 +45,8 @@ struct ICloudSyncFooterView: View {
             }
         }
         .padding(.horizontal, Theme.spacingL)
-        .padding(.vertical, Theme.spacingS)
+        .padding(.top, Theme.spacingS)
+        .padding(.bottom, Theme.spacingM)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(.bar)
         .overlay(alignment: .top) { Divider() }

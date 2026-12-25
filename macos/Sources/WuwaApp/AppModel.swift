@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Observation
 
@@ -46,7 +47,12 @@ final class AppModel {
     let iCloudSync = ICloudSyncManager()
 
     init() {
-        dataDir = URL.applicationSupportDirectory.appending(path: "WuwaAchievements", directoryHint: .isDirectory)
+        let env = ProcessInfo.processInfo.environment
+        if let customDir = env["WUWA_DATA_DIR"], !customDir.isEmpty {
+            dataDir = URL(filePath: customDir)
+        } else {
+            dataDir = URL.applicationSupportDirectory.appending(path: "WuwaAchievements", directoryHint: .isDirectory)
+        }
         try? FileManager.default.createDirectory(at: dataDir, withIntermediateDirectories: true)
         cliURL = Self.locateCLI()
         runner = cliURL.map { CLIRunner(executable: $0) }
@@ -56,15 +62,28 @@ final class AppModel {
         iCloudSync.applyMergedEntries = { [weak self] merged in self?.applyMergedEntries(merged) }
         iCloudSync.start()
         // 调试：WUWA_SEARCH=关键词 启动时预填搜索
-        if let search = ProcessInfo.processInfo.environment["WUWA_SEARCH"], !search.isEmpty {
+        if let search = env["WUWA_SEARCH"], !search.isEmpty {
             searchText = search
         }
         // 调试：WUWA_SCOPE=enemies 启动时直接进「敌人图鉴」模块
-        if ProcessInfo.processInfo.environment["WUWA_SCOPE"] == "enemies" {
+        if env["WUWA_SCOPE"] == "enemies" {
             selectedScope = .enemies
         }
-        // 启动时自动拉取库街区 wiki 的最新成就合集与敌人图鉴
-        if runner != nil {
+        // 调试/截图：预选中指定成就或敌人（敌人支持 id 或名称）
+        if let achievementID = env["WUWA_SELECT_ACHIEVEMENT"], !achievementID.isEmpty {
+            selectedAchievementID = achievementID
+            selectionChanged(to: achievementID)
+        }
+        if let enemyQuery = env["WUWA_SELECT_ENEMY"], !enemyQuery.isEmpty {
+            selectedScope = .enemies
+            selectedEnemyID = enemies.first(where: { $0.id == enemyQuery || $0.name == enemyQuery })?.id ?? enemyQuery
+        }
+        // 截图模式：固定浅色外观与干净状态文案，不触发后台拉取
+        if env["WUWA_SCREENSHOT"] == "1" {
+            NSApplication.shared.appearance = NSAppearance(named: .aqua)
+            statusMessage = "已同步最新成就合集"
+        } else if runner != nil {
+            // 启动时自动拉取库街区 wiki 的最新成就合集与敌人图鉴
             Task {
                 self.updateEnemies()
                 self.update()
