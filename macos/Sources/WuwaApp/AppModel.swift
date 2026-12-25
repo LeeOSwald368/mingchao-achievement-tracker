@@ -43,6 +43,7 @@ final class AppModel {
     private var loadedEnemyFingerprint = ""
     /// 敌人样貌图缓存（内存 + 磁盘）。
     let imageStore: EnemyImageStore
+    let iCloudSync = ICloudSyncManager()
 
     init() {
         dataDir = URL.applicationSupportDirectory.appending(path: "WuwaAchievements", directoryHint: .isDirectory)
@@ -51,6 +52,9 @@ final class AppModel {
         runner = cliURL.map { CLIRunner(executable: $0) }
         imageStore = EnemyImageStore(directory: dataDir.appending(path: "enemy-images", directoryHint: .isDirectory))
         loadLocal()
+        iCloudSync.loadLocalEntries = { [weak self] in self?.entries ?? [:] }
+        iCloudSync.applyMergedEntries = { [weak self] merged in self?.applyMergedEntries(merged) }
+        iCloudSync.start()
         // 调试：WUWA_SEARCH=关键词 启动时预填搜索
         if let search = ProcessInfo.processInfo.environment["WUWA_SEARCH"], !search.isEmpty {
             searchText = search
@@ -284,6 +288,7 @@ final class AppModel {
             let result = await run(["note", id, note, "--data", dataPath, "--progress", progressPath])
             if result.status != 0 { errorMessage = result.output }
             loadLocal()
+            if result.status == 0 { iCloudSync.scheduleSync() }
         }
     }
 
@@ -375,12 +380,17 @@ final class AppModel {
 
     private static func isoNow() -> String {
         let formatter = ISO8601DateFormatter()
-        formatter.formatOptions = [.withInternetDateTime]
+        formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         return formatter.string(from: Date.now)
     }
 
     /// 直接按 CLI 的同一格式写回 progress.json（批量操作不用逐条调命令行）。
     private func persistEntries() {
+        writeEntriesToDisk()
+        iCloudSync.scheduleSync()
+    }
+
+    private func writeEntriesToDisk() {
         let payload = ProgressPayload(schema: 1, updatedAt: Self.isoNow(), entries: entries)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
@@ -389,6 +399,17 @@ final class AppModel {
             try data.write(to: URL(fileURLWithPath: progressPath), options: .atomic)
         } catch {
             errorMessage = "写入进度失败：\(error.localizedDescription)"
+        }
+    }
+
+    /// iCloud 合并结果落盘：若用户正在编辑当前备注草稿且未改动过内容，则同步刷新草稿。
+    private func applyMergedEntries(_ merged: [String: ProgressEntry]) {
+        let selectedID = selectedAchievementID
+        let oldNote = selectedID.map { currentNote($0) } ?? ""
+        entries = merged
+        writeEntriesToDisk()
+        if let selectedID, noteDraft == oldNote {
+            noteDraft = currentNote(selectedID)
         }
     }
 

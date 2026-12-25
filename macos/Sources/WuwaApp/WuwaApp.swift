@@ -19,6 +19,9 @@ struct WuwaApp: App {
                     .keyboardShortcut("u", modifiers: [.command, .shift])
                 Button("重新读取本地数据") { model.reloadFromDisk() }
                     .keyboardShortcut("r", modifiers: .command)
+                Divider()
+                Button("立即同步 iCloud 进度") { model.iCloudSync.syncNow() }
+                    .disabled(!model.iCloudSync.isEnabled || model.iCloudSync.isSyncing)
             }
         }
     }

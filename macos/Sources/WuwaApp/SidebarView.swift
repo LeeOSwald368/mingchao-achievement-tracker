@@ -12,5 +12,8 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .navigationSplitViewColumnWidth(min: 240, ideal: 280)
+        .safeAreaInset(edge: .bottom) {
+            ICloudSyncFooterView()
+        }
     }
 }
